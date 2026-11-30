@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Cup | Overview</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-page="overview">
+  <header>
+    <a class="brand" href="index.html">🏆 Campus Cup</a>
+    <nav aria-label="Main navigation">
+      <a class="active" aria-current="page" href="index.html">Overview</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="history.html">History</a>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">INTER-DEPARTMENT COMPETITION · 2025–26</p>
+    <h1>Competition overview</h1>
+    <p class="intro">Follow department standings and competition results in one place.</p>
+    <section class="cards" id="summary" aria-label="Season summary"></section>
+    <section class="panel">
+      <div class="section-head">
+        <div><h2>Current standings</h2><p>Top departments by total points</p></div>
+        <a class="button" href="leaderboard.html">View leaderboard <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="topTeams"></div>
+    </section>
+    <section class="panel">
+      <div class="section-head">
+        <div><h2>Recent results</h2><p>Latest updates from the competition</p></div>
+        <a href="history.html">See full history →</a>
+      </div>
+      <div id="recent"></div>
+    </section>
+  </main>
+  <footer>Campus Cup · Results are saved in this browser.</footer>
+</body>
+</html>

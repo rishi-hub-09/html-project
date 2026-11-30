@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Cup | History</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-page="history">
+  <header>
+    <a class="brand" href="index.html">🏆 Campus Cup</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Overview</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a class="active" aria-current="page" href="history.html">History</a>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">SEASON 2025–26</p>
+    <div class="section-head page-title">
+      <div><h1>Result history</h1><p class="intro">Review recorded events, rounds, and points.</p></div>
+      <button class="button danger" id="clearHistory" type="button">Clear history</button>
+    </div>
+    <section class="panel">
+      <div class="section-head">
+        <div><h2>Competition results</h2><p>Newest results appear first.</p></div>
+        <select id="roundFilter" aria-label="Filter by round"><option value="">All rounds</option></select>
+      </div>
+      <div id="historyRows"></div>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+    <dialog id="editDialog" aria-labelledby="editTitle">
+      <form id="editForm" class="edit-form">
+        <div class="section-head">
+          <div><h2 id="editTitle">Update result</h2><p>Change the details and save your correction.</p></div>
+          <button class="close-button" type="button" id="closeEdit" aria-label="Close">×</button>
+        </div>
+        <label>Department / team<input name="team" maxlength="40" required></label>
+        <label>Event name<input name="event" maxlength="40" required></label>
+        <label>Event category
+          <select name="category" required>
+            <option>Technology</option><option>Engineering</option><option>Management</option>
+            <option>General</option><option>Sports</option><option>Arts</option>
+          </select>
+        </label>
+        <label>Round
+          <select name="round" required>
+            <option>Heat 1</option><option>Round 1</option><option>Round 2</option>
+            <option>Semi-final</option><option>Final</option>
+          </select>
+        </label>
+        <label>Points<input name="points" type="number" min="0" max="1000" step="1" required></label>
+        <label>Result date<input name="date" type="date" required></label>
+        <p id="editMessage" class="edit-message" role="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="button secondary" type="button" id="cancelEdit">Cancel</button>
+          <button class="button" type="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <footer>Campus Cup · Results are saved in this browser.</footer>
+</body>
+</html>
