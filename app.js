@@ -1,7 +1,5 @@
-// All pages read and update this one list of competition results.
 const STORAGE_KEY = 'cc-results';
 
-// A few example results make the dashboard useful on first open.
 const sampleResults = [
   { team: 'Computer Science', event: 'Code Sprint', category: 'Technology', round: 'Final', points: 30, date: '2026-11-26' },
   { team: 'Mechanical', event: 'Robo Race', category: 'Technology', round: 'Final', points: 25, date: '2026-11-25' },
@@ -10,7 +8,6 @@ const sampleResults = [
   { team: 'Business Studies', event: 'Case Competition', category: 'Management', round: 'Final', points: 30, date: '2026-11-21' }
 ];
 
-// Read saved results. Ignore broken records so one bad entry cannot break a page.
 function getResults() {
   try {
     const savedText = localStorage.getItem(STORAGE_KEY);
@@ -54,7 +51,6 @@ function saveResults(results) {
   }
 }
 
-// Escape user-entered text before adding it to a table.
 function escapeHTML(value) {
   const characters = {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -234,7 +230,6 @@ function renderPage() {
 }
 
 function getTodayDate() {
-  // Build YYYY-MM-DD using local time, so the date is right in every timezone.
   const now = new Date();
   const localTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
   return localTime.toISOString().slice(0, 10);
