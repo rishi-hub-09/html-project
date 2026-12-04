@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Cup | Department Leaderboard</title>
+  <style>
+    :root {
+      --navy: #14243b;
+      --blue: #3658d4;
+      --gold: #f1b84b;
+      --background: #f4f6fa;
+      --muted: #738096;
+      --line: #e7eaf0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--navy);
+      font-family: Arial, sans-serif;
+    }
+
+    .topbar {
+      padding: 18px 24px;
+      background: var(--navy);
+      color: white;
+    }
+
+    .topbar-inner, main {
+      width: min(1100px, 100% - 32px);
+      margin: 0 auto;
+    }
+
+    .topbar-inner { display: flex; align-items: center; gap: 12px; }
+    .logo { font-size: 24px; }
+    .brand { font-size: 20px; font-weight: bold; }
+    .brand span { color: var(--gold); }
+
+    main { padding: 34px 0 50px; }
+    .intro { margin-bottom: 24px; }
+    .eyebrow { margin-bottom: 8px; color: var(--blue); font-size: 12px; font-weight: bold; letter-spacing: 1.4px; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 38px); }
+    .intro p { margin: 0; color: var(--muted); }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .summary-card, .panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 5px 18px #18274208;
+    }
+
+    .summary-card { padding: 18px 20px; }
+    .summary-card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+    .summary-card strong { font-size: 27px; }
+
+    .columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(270px, 0.9fr); gap: 18px; align-items: start; }
+    .panel { padding: 22px; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    h2 { margin: 0; font-size: 20px; }
+    .season { color: var(--muted); font-size: 13px; }
+
+    .search {
+      width: 190px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 13px 8px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+    td:first-child { width: 58px; color: var(--muted); }
+    td:last-child { text-align: right; font-weight: bold; }
+    .department-name { font-weight: bold; }
+    .rank-one { color: #a66a00; }
+    .empty { padding: 24px 8px; color: var(--muted); text-align: center; }
+
+    form { display: grid; gap: 14px; margin-top: 18px; }
+    label { display: grid; gap: 7px; font-size: 14px; font-weight: bold; }
+    input, select, button { min-height: 42px; padding: 9px 11px; border-radius: 7px; font: inherit; }
+    input, select { border: 1px solid #cfd6e1; background: white; }
+    button { border: 0; background: var(--blue); color: white; font-weight: bold; cursor: pointer; }
+    button:hover { background: #2947b6; }
+    input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #aab9ff; outline-offset: 2px; }
+    .hint { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .clear-button { margin-top: 18px; padding: 0; min-height: auto; background: transparent; color: var(--muted); font-size: 13px; }
+    .clear-button:hover { background: transparent; color: var(--navy); text-decoration: underline; }
+
+    footer { padding: 18px; color: var(--muted); text-align: center; font-size: 12px; }
+
+    @media (max-width: 760px) {
+      .columns { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .summary { grid-template-columns: 1fr; gap: 10px; }
+      .summary-card { padding: 15px 17px; }
+      .summary-card strong { font-size: 23px; }
+      .panel { padding: 17px; }
+      .panel-heading { align-items: flex-start; flex-direction: column; }
+      .search { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="logo" aria-hidden="true">🏆</span>
+      <div class="brand">Campus <span>Cup</span></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">INTER-DEPARTMENT COMPETITION</p>
+      <h1>Department Leaderboard</h1>
+      <p>See how departments are doing this season.</p>
+    </section>
+
+    <section class="summary" aria-label="Season summary">
+      <article class="summary-card"><p>Departments</p><strong id="department-count">0</strong></article>
+      <article class="summary-card"><p>Points awarded</p><strong id="points-total">0</strong></article>
+      <article class="summary-card"><p>Top department</p><strong id="top-department">—</strong></article>
+    </section>
+
+    <div class="columns">
+      <section class="panel" aria-labelledby="leaderboard-title">
+        <div class="panel-heading">
+          <div><h2 id="leaderboard-title">Current standings</h2><span class="season">Campus Cup · 2026</span></div>
+          <input id="search" class="search" type="search" placeholder="Search departments" aria-label="Search departments">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Rank</th><th scope="col">Department</th><th scope="col">Points</th></tr>
+            </thead>
+            <tbody id="score-list"></tbody>
+          </table>
+          <p id="empty-message" class="empty" hidden>No departments found.</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="add-score-title">
+        <h2 id="add-score-title">Add event points</h2>
+        <form id="score-form">
+          <label for="department">Department
+            <select id="department" required>
+              <option value="">Choose a department</option>
+              <option>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Electronics</option>
+              <option>Mechanical</option>
+              <option>Civil</option>
+            </select>
+          </label>
+          <label for="event">Competition
+            <select id="event" required>
+              <option value="">Choose a competition</option>
+              <option>Code Sprint</option>
+              <option>Robo Race</option>
+              <option>Bridge Build</option>
+              <option>Quiz Challenge</option>
+            </select>
+          </label>
+          <label for="points">Points (0–100)
+            <input id="points" type="number" min="0" max="100" step="1" required placeholder="Enter points">
+          </label>
+          <button type="submit">Add points</button>
+        </form>
+        <p class="hint">Points are added to the department total and saved in this browser.</p>
+        <button id="clear-button" class="clear-button" type="button">Reset leaderboard</button>
+      </section>
+    </div>
+  </main>
+
+  <footer>Campus Cup · One simple leaderboard for every department</footer>
+
+  <script>
+    
+    const sampleScores = {
+      "Computer Science": 120,
+      "Information Technology": 95,
+      "Electronics": 80,
+      "Mechanical": 65,
+      "Civil": 50
+    };
+
+   
+    let scores = JSON.parse(localStorage.getItem("campusCupScores")) || sampleScores;
+
+    const form = document.getElementById("score-form");
+    const departmentInput = document.getElementById("department");
+    const eventInput = document.getElementById("event");
+    const pointsInput = document.getElementById("points");
+    const searchInput = document.getElementById("search");
+    const scoreList = document.getElementById("score-list");
+    const emptyMessage = document.getElementById("empty-message");
+
+    // Draw the table and update the season summary.
+    function showScores() {
+      scoreList.innerHTML = "";
+
+      const departments = Object.keys(scores).sort(function (first, second) {
+        return scores[second] - scores[first];
+      });
+
+      const searchText = searchInput.value.toLowerCase();
+      const matchingDepartments = departments.filter(function (department) {
+        return department.toLowerCase().includes(searchText);
+      });
+
+      matchingDepartments.forEach(function (department, index) {
+        const actualRank = departments.indexOf(department);
+        const row = document.createElement("tr");
+        const rank = document.createElement("td");
+        const name = document.createElement("td");
+        const total = document.createElement("td");
+
+        rank.textContent = actualRank + 1;
+        name.textContent = department;
+        name.className = "department-name";
+        total.textContent = scores[department];
+
+        if (actualRank === 0) {
+          rank.className = "rank-one";
+        }
+
+        row.appendChild(rank);
+        row.appendChild(name);
+        row.appendChild(total);
+        scoreList.appendChild(row);
+      });
+
+      emptyMessage.hidden = matchingDepartments.length > 0;
+      document.getElementById("department-count").textContent = departments.length;
+
+      const totalPoints = Object.values(scores).reduce(function (total, points) {
+        return total + points;
+      }, 0);
+      document.getElementById("points-total").textContent = totalPoints;
+      document.getElementById("top-department").textContent = departments[0] || "—";
+    }
+
+    
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const department = departmentInput.value;
+      const eventName = eventInput.value;
+      const points = Number(pointsInput.value);
+
+      if (department === "" || eventName === "" || !Number.isInteger(points) || points < 0 || points > 100) {
+        return;
+      }
+
+      scores[department] = (scores[department] || 0) + points;
+      localStorage.setItem("campusCupScores", JSON.stringify(scores));
+      form.reset();
+      showScores();
+    });
+
+    
+    searchInput.addEventListener("input", showScores);
+
+   
+    document.getElementById("clear-button").addEventListener("click", function () {
+      if (confirm("Reset the leaderboard to its sample scores?")) {
+        scores = Object.assign({}, sampleScores);
+        localStorage.setItem("campusCupScores", JSON.stringify(scores));
+        showScores();
+      }
+    });
+
+    showScores();
+  </script>
+</body>
+</html>
